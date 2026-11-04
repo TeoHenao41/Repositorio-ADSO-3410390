@@ -1,4 +1,4 @@
-/* ========== MENÚ HAMBURGUESA ========== */
+
 console.log("main.js cargado");
 const mburger = document.getElementById('mburger');
 const sidebar = document.getElementById('sidebar');
@@ -19,17 +19,17 @@ function closeMenu() {
 mburger.addEventListener('click', toggleMenu);
 overlay.addEventListener('click', closeMenu);
 
-// Cierra el menú al tocar un link
+
 sidebar.querySelectorAll('a').forEach(function (link) {
   link.addEventListener('click', closeMenu);
 });
 
-// Si la pantalla vuelve a ser grande, deja todo limpio
+
 window.addEventListener('resize', function () {
   if (window.innerWidth > 1100) closeMenu();
 });
 
-/* ========== SLIDER CON FLECHAS ========== */
+
 document.querySelectorAll('.slider').forEach(function (slider) {
   const track = slider.querySelector('.slider-track');
   const prev = slider.querySelector('.prev');

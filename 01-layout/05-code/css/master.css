@@ -30,9 +30,9 @@ img { display: block; max-width: 100%; }
   flex-shrink: 0;
 }
 
-/* ================= MENÚ HAMBURGUESA ================= */
+
 #mburger {
-  display: none; /* solo se ve en tablet y celular */
+  display: none; 
   position: relative;
   width: 40px;
   height: 36px;
@@ -72,7 +72,7 @@ img { display: block; max-width: 100%; }
 
 .overlay { display: none; }
 
-/* ================= SIDEBAR ================= */
+
 #sidebar {
   position: fixed;
   top: 0;
@@ -126,7 +126,7 @@ nav.options a.active { background-color: var(--color-vibrantpurple); }
 }
 .premium-box small { font-size: 0.7rem; opacity: 0.8; }
 
-/* ================= CONTENIDO ================= */
+
 main {
   margin-left: var(--sidebar-w);
   min-height: 100dvh;
@@ -165,7 +165,7 @@ section { margin-top: 1.8rem; }
   font-weight: 600;
 }
 
-/* ---- Hero ---- */
+
 .hero {
   background: linear-gradient(120deg, #4a3355 0%, #6b2d7a 50%, var(--color-vibrantpurple) 100%);
   color: white;
@@ -203,15 +203,15 @@ section { margin-top: 1.8rem; }
   cursor: pointer;
 }
 
-/* ---- Grids ---- */
+
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 
-/* ---- Slider (flechas ocultas en escritorio) ---- */
+
 .slider { position: relative; }
 .slider-btn { display: none; }
 
-/* ---- Tarjetas acceso rápido ---- */
+
 .card {
   background: white;
   border-radius: 10px;
@@ -229,7 +229,7 @@ section { margin-top: 1.8rem; }
 .card h3 { font-size: 0.9rem; }
 .card p { font-size: 0.75rem; color: #777; }
 
-/* ---- Géneros ---- */
+
 .generos { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .generos h2 { font-size: 1.5rem; }
 .generos p { font-size: 0.8rem; color: #666; max-width: 22ch; }
@@ -253,7 +253,7 @@ section { margin-top: 1.8rem; }
   border-color: var(--color-vibrantpurple);
 }
 
-/* ---- Reproducido recientemente ---- */
+
 .recent {
   background: white;
   border-radius: 10px;
@@ -279,7 +279,7 @@ section { margin-top: 1.8rem; }
 }
 .play-small:hover { background: var(--color-vibrantpurple); border-color: var(--color-vibrantpurple); color: white; }
 
-/* ---- Paneles de abajo ---- */
+
 .panel {
   background: white;
   border-radius: 10px;
@@ -297,7 +297,7 @@ section { margin-top: 1.8rem; }
 .num { font-weight: 700; font-size: 0.85rem; }
 .time { font-size: 0.8rem; color: #777; }
 
-/* ================= TABLET Y CELULAR (hasta 1100px) ================= */
+
 @media (max-width: 1100px) {
   :root { --sidebar-w: 0px; }
 
@@ -312,7 +312,7 @@ section { margin-top: 1.8rem; }
   }
   #sidebar.open { transform: translateX(0); }
 
-  /* Fondo oscuro detrás del menú */
+ 
   .overlay {
     position: fixed;
     inset: 0;
@@ -327,7 +327,7 @@ section { margin-top: 1.8rem; }
   .grid-3 { grid-template-columns: 1fr; }
   .bottom { grid-template-columns: 1fr; }
 
-  /* ---- Slider: una canción a la vez, con flechas ---- */
+  
   .slider-track {
     display: flex;
     gap: 1rem;
@@ -338,7 +338,7 @@ section { margin-top: 1.8rem; }
   .slider-track::-webkit-scrollbar { display: none; }
 
   .slider-track > * {
-    flex: 0 0 calc(50% - 0.5rem); /* tablet: 2 por vista */
+    flex: 0 0 calc(50% - 0.5rem); 
     scroll-snap-align: start;
   }
 
@@ -364,13 +364,12 @@ section { margin-top: 1.8rem; }
   .slider-btn.next { right: -8px; }
 }
 
-/* ================= CELULAR (hasta 600px) ================= */
+
 @media (max-width: 600px) {
   main { padding: 0 1rem 2rem; }
   #topbar h1 { display: none; }
 
-  .slider-track > * { flex: 0 0 100%; } /* celular: 1 por vista */
-
+  .slider-track > * { flex: 0 0 100%; } 
   .hero { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
   .play-big { width: 80px; height: 80px; font-size: 1.8rem; border-width: 10px; }
   .pills { gap: 0.5rem; }
