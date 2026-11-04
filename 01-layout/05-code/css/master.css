@@ -9,13 +9,6 @@
   --sidebar-w: 240px;
   scroll-behavior: smooth;
 }
-.avatar {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;     /* la hace redonda */
-  object-fit: cover;      /* recorta la foto sin deformarla */
-  flex-shrink: 0;
-}
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -28,6 +21,56 @@ body {
 h1, h2, h3 { font-family: var(--foint-headings); }
 a { text-decoration: none; color: inherit; }
 img { display: block; max-width: 100%; }
+
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* ================= MENÚ HAMBURGUESA ================= */
+#mburger {
+  display: none; /* solo se ve en tablet y celular */
+  position: relative;
+  width: 40px;
+  height: 36px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#mburger span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--color-accentdark);
+  border-radius: 3px;
+}
+
+#mburger span:nth-of-type(1) { top: 0; transition: top .3s; }
+#mburger span:nth-of-type(2) { top: 16px; transition: opacity .3s; }
+#mburger span:nth-of-type(3) { bottom: 0; transition: bottom .3s; }
+
+#mburger.active span:nth-of-type(1) {
+  top: 16px;
+  transform: rotate(-45deg);
+  transition: top .3s cubic-bezier(.36, -.42, .68, -.56), transform .3s .3s;
+}
+#mburger.active span:nth-of-type(2) {
+  opacity: 0;
+  transition: opacity .05s .3s;
+}
+#mburger.active span:nth-of-type(3) {
+  bottom: 16px;
+  transform: rotate(45deg);
+  transition: bottom .3s cubic-bezier(.36, -.42, .68, -.56), transform .3s .3s;
+}
+
+.overlay { display: none; }
 
 /* ================= SIDEBAR ================= */
 #sidebar {
@@ -42,6 +85,7 @@ img { display: block; max-width: 100%; }
   flex-direction: column;
   padding: 1rem;
   overflow-y: auto;
+  z-index: 100;
 }
 
 .brand { display: block; margin-bottom: 1.5rem; }
@@ -105,12 +149,6 @@ main {
   background: #f1f1f1;
   font-family: var(--foint-body);
 }
-.avatar {
-  width: 38px; height: 38px;
-  border-radius: 50%;
-  background: rgb(233, 8, 233);
-  flex-shrink: 0;
-}
 
 section { margin-top: 1.8rem; }
 
@@ -169,6 +207,10 @@ section { margin-top: 1.8rem; }
 .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 
+/* ---- Slider (flechas ocultas en escritorio) ---- */
+.slider { position: relative; }
+.slider-btn { display: none; }
+
 /* ---- Tarjetas acceso rápido ---- */
 .card {
   background: white;
@@ -192,19 +234,10 @@ section { margin-top: 1.8rem; }
 .generos h2 { font-size: 1.5rem; }
 .generos p { font-size: 0.8rem; color: #666; max-width: 22ch; }
 .pills { display: flex; gap: 0.8rem; flex-wrap: wrap; }
+
 .pill {
   background: white;
-  border: 1px solid #ccc;
-  border-radius: 20px;
-  padding: 0.5rem 2.2rem;
-  font-weight: 600;
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: transform 0.2s ease-in;
-}
-.pill {
-  background: white;
-  color: var(--color-accentdark);   /* letras oscuras con el botón blanco */
+  color: var(--color-accentdark);
   border: 1px solid #ccc;
   border-radius: 20px;
   padding: 0.5rem 2.2rem;
@@ -216,9 +249,10 @@ section { margin-top: 1.8rem; }
 
 .pill.active {
   background: var(--color-vibrantpurple);
-  color: white;                      /* letras blancas con el botón morado */
+  color: white;
   border-color: var(--color-vibrantpurple);
 }
+
 /* ---- Reproducido recientemente ---- */
 .recent {
   background: white;
@@ -263,18 +297,82 @@ section { margin-top: 1.8rem; }
 .num { font-weight: 700; font-size: 0.85rem; }
 .time { font-size: 0.8rem; color: #777; }
 
-/* ================= RESPONSIVE ================= */
+/* ================= TABLET Y CELULAR (hasta 1100px) ================= */
 @media (max-width: 1100px) {
-  .grid-5 { grid-template-columns: repeat(3, 1fr); }
+  :root { --sidebar-w: 0px; }
+
+  /* Hamburguesa visible */
+  #mburger { display: block; }
+
+  /* Sidebar escondido a la izquierda */
+  #sidebar {
+    width: 260px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  #sidebar.open { transform: translateX(0); }
+
+  /* Fondo oscuro detrás del menú */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+  }
+  .overlay.show { display: block; }
+
+  main { margin-left: 0; }
+  #topbar input { flex: 1; min-width: 0; }
+
   .grid-3 { grid-template-columns: 1fr; }
+  .bottom { grid-template-columns: 1fr; }
+
+  /* ---- Slider: una canción a la vez, con flechas ---- */
+  .slider-track {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .slider-track::-webkit-scrollbar { display: none; }
+
+  .slider-track > * {
+    flex: 0 0 calc(50% - 0.5rem); /* tablet: 2 por vista */
+    scroll-snap-align: start;
+  }
+
+  .slider-btn {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-vibrantpurple);
+    color: white;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 5;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  }
+  .slider-btn.prev { left: -8px; }
+  .slider-btn.next { right: -8px; }
 }
 
-@media (max-width: 800px) {
-  :root { --sidebar-w: 0px; }
-  #sidebar { position: static; width: 100%; height: auto; }
-  nav.options { flex-direction: row; flex-wrap: wrap; }
-  nav.options .label, .premium-box { display: none; }
-  main { margin-left: 0; }
-  .grid-5 { grid-template-columns: repeat(2, 1fr); }
-  .hero { flex-direction: column; align-items: flex-start; }
+/* ================= CELULAR (hasta 600px) ================= */
+@media (max-width: 600px) {
+  main { padding: 0 1rem 2rem; }
+  #topbar h1 { display: none; }
+
+  .slider-track > * { flex: 0 0 100%; } /* celular: 1 por vista */
+
+  .hero { flex-direction: column; align-items: flex-start; padding: 1.5rem; }
+  .play-big { width: 80px; height: 80px; font-size: 1.8rem; border-width: 10px; }
+  .pills { gap: 0.5rem; }
+  .pill { padding: 0.5rem 1.2rem; }
 }

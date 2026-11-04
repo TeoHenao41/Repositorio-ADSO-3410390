@@ -4,23 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Beat Stream</title>
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/master.css">
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/master.css" />
   </head>
   <body>
-
     <aside id="sidebar">
       <a href="#inicio" class="brand">
-        <img class="logo" src="images/Frame 1.png" alt="Beat Stream" />
+        <img class="logo" src="images/Frame%201.png" alt="Beat Stream" />
       </a>
 
       <nav class="options">
         <p class="label">Menu</p>
         <a href="#inicio" class="active">⌂ Inicio</a>
-        <a href="#generos">Acceso Rapido</a>
-        <a href="#recientes">Generos</a>
-        <a href="#recomendado">Reproducido Recientemente</a>
-        <a href="#premium">Recomendado para ti</a>
+        <a href="#acceso-rapido">Acceso Rapido</a>
+        <a href="#generos">Generos</a>
+        <a href="#recientes">Reproducido Recientemente</a>
+        <a href="#recomendado">Recomendado para ti</a>
 
         <p class="label">Tus playlists</p>
         <a href="#acceso-rapido">+ Crear playlist</a>
@@ -36,17 +35,24 @@
       </div>
     </aside>
 
+    <!-- Fondo oscuro del menú hamburguesa -->
+    <div class="overlay" id="overlay"></div>
+
     <main>
       <header id="topbar">
+        <button id="mburger" aria-label="Abrir menú">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
         <h1 id="inicio">INICIO</h1>
         <input
           type="search"
           placeholder="Buscar canciones, artistas o álbumes"
         />
-       <img class="avatar" src="images/image.png" alt="Mi perfil">
+        <img class="avatar" src="images/image.png" alt="Mi perfil" />
       </header>
 
-      
       <section class="hero">
         <div>
           <small>TU MÚSICA, TU MOMENTO</small>
@@ -63,32 +69,39 @@
           <h2>Acceso rápido</h2>
           <a href="#">Ver todo →</a>
         </div>
-        <div class="grid-5">
-          <article class="card">
-            <img src="images/ndslqvpm.jpg" alt="" />
-            <h3>NSLQVAPM</h3>
-            <p>Playlist · 22 canciones</p>
-          </article>
-          <article class="card">
-            <img src="images/dtmf.jpg" alt="" />
-            <h3>DTMF</h3>
-            <p>Playlist · 17 canciones</p>
-          </article>
-          <article class="card">
-            <img src="images/buho.png" alt="" />
-            <h3>EUPHANASIA</h3>
-            <p>Playlist · 15 canciones</p>
-          </article>
-          <article class="card">
-            <img src="images/exodo.jpg" alt="" />
-            <h3>ÉXODO</h3>
-            <p>Playlist · 18 canciones</p>
-          </article>
-          <article class="card">
-            <img src="images/asd0.jpg" alt="" />
-            <h3>$B4L2</h3>
-            <p>Playlist · 17 canciones</p>
-          </article>
+
+        <div class="slider">
+          <button class="slider-btn prev" aria-label="Anterior">‹</button>
+
+          <div class="grid-5 slider-track">
+            <article class="card">
+              <img src="images/ndslqvpm.jpg" alt="" />
+              <h3>NSLQVAPM</h3>
+              <p>Playlist · 22 canciones</p>
+            </article>
+            <article class="card">
+              <img src="images/dtmf.jpg" alt="" />
+              <h3>DTMF</h3>
+              <p>Playlist · 17 canciones</p>
+            </article>
+            <article class="card">
+              <img src="images/buho.png" alt="" />
+              <h3>EUPHANASIA</h3>
+              <p>Playlist · 15 canciones</p>
+            </article>
+            <article class="card">
+              <img src="images/exodo.jpg" alt="" />
+              <h3>ÉXODO</h3>
+              <p>Playlist · 18 canciones</p>
+            </article>
+            <article class="card">
+              <img src="images/asd0.jpg" alt="" />
+              <h3>$B4L2</h3>
+              <p>Playlist · 17 canciones</p>
+            </article>
+          </div>
+
+          <button class="slider-btn next" aria-label="Siguiente">›</button>
         </div>
       </section>
 
@@ -113,31 +126,38 @@
           <h2>Reproducido recientemente</h2>
           <a href="#">Ver todo →</a>
         </div>
-        <div class="grid-3">
-          <article class="recent">
-            <img src="images/pumas.jpg" alt="" />
-            <div>
-              <h3>PUMAS</h3>
-              <p>Artist Name · Trueno, Milo J<br />Album · Turr4zo</p>
-            </div>
-            <button class="play-small" aria-label="Reproducir">▶</button>
-          </article>
-          <article class="recent">
-            <img src="images/gamina.jpg" alt="" />
-            <div>
-              <h3>GAMINA</h3>
-              <p>Artist Name · kris R<br />Album · El trap de Kolombia</p>
-            </div>
-            <button class="play-small" aria-label="Reproducir">▶</button>
-          </article>
-          <article class="recent">
-            <img src="images/fama.jpg" alt="" />
-            <div>
-              <h3>FAMA (Fuerza Regida)</h3>
-              <p>Artist Name · Chuy Montana<br />Album · No fue suerte</p>
-            </div>
-            <button class="play-small" aria-label="Reproducir">▶</button>
-          </article>
+
+        <div class="slider">
+          <button class="slider-btn prev" aria-label="Anterior">‹</button>
+
+          <div class="grid-3 slider-track">
+            <article class="recent">
+              <img src="images/pumas.jpg" alt="" />
+              <div>
+                <h3>PUMAS</h3>
+                <p>Artist Name · Trueno, Milo J<br />Album · Turr4zo</p>
+              </div>
+              <button class="play-small" aria-label="Reproducir">▶</button>
+            </article>
+            <article class="recent">
+              <img src="images/gamina.jpg" alt="" />
+              <div>
+                <h3>GAMINA</h3>
+                <p>Artist Name · kris R<br />Album · El trap de Kolombia</p>
+              </div>
+              <button class="play-small" aria-label="Reproducir">▶</button>
+            </article>
+            <article class="recent">
+              <img src="images/fama.jpg" alt="" />
+              <div>
+                <h3>FAMA (Fuerza Regida)</h3>
+                <p>Artist Name · Chuy Montana<br />Album · No fue suerte</p>
+              </div>
+              <button class="play-small" aria-label="Reproducir">▶</button>
+            </article>
+          </div>
+
+          <button class="slider-btn next" aria-label="Siguiente">›</button>
         </div>
       </section>
 
@@ -175,7 +195,7 @@
           </div>
           <div class="row">
             <span class="num">2</span>
-            <img src="images/images (1).jpg" alt="" />
+            <img src="images/images%20(1).jpg" alt="" />
             <div>
               <strong>Neo Roneo</strong>
               <p>Artist Name · Rusowsky</p>
@@ -194,7 +214,11 @@
             <span class="time">2h</span>
           </div>
           <div class="row">
-            <img class="round" src="images/ab6761610000e5eb5fbe9b7dc7d9a2295bd6022c.jpg" alt="" />
+            <img
+              class="round"
+              src="images/ab6761610000e5eb5fbe9b7dc7d9a2295bd6022c.jpg"
+              alt=""
+            />
             <div>
               <strong>Junior H</strong>
               <p>Última canción escuchada de el hace:</p>
@@ -204,5 +228,7 @@
         </article>
       </section>
     </main>
+
+    <script src="js/main.js"></script>
   </body>
 </html>
