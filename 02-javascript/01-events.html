@@ -77,12 +77,10 @@
 
                         div#trainer{
                             background: url(imgs/steps-all.png) repeat-x;
-                            bottom: 4rem;
                             height: 256px;
-                            left: 50%;
-                            transform: translateX(-50%);
-                            zoom: 0.8;
                             width: 256px;
+                            zoom: 0.8;
+                            position: absolute;
 
                             animation: 0.6s animTrainer steps(4) infinite;
 
@@ -129,33 +127,69 @@
     </main>
     <script>
         const trainer = document.getElementById("trainer");
+        const house = document.querySelector(".house");
         const btnleft = document.querySelector(".btn-left");
         const btnUp = document.querySelector(".btn-up");
         const btndown = document.querySelector(".btn-down");
         const btnright = document.querySelector(".btn-right");
 
+        const step = 25; // píxeles que se mueve por tecla
+
+        // La casa mide 400 x 650 px. El muñeco no puede salirse de esa imagen.
+        const MAX_X = house.offsetWidth - trainer.offsetWidth;   // 400 - 256 = 144
+        const MAX_Y = house.offsetHeight - trainer.offsetHeight; // 650 - 256 = 394
+
+        // Posición inicial: centrado horizontalmente y abajo, dentro de la casa
+        let posX = house.offsetWidth / 2 - trainer.offsetWidth / 2;
+        let posY = MAX_Y - 10;
+
+        trainer.style.left = posX + "px";
+        trainer.style.top = posY + "px";
+
+        function mover(direccion) {
+            // Cambia la cara del muñeco según la dirección
+            trainer.className = direccion;
+
+            // Mueve el muñeco en pantalla
+            switch (direccion) {
+                case 'left':  posX -= step; break;
+                case 'right': posX += step; break;
+                case 'up':    posY -= step; break;
+                case 'down':  posY += step; break;
+            }
+
+            // Límites: el muñeco no se sale de la imagen de la casa
+            if (posX < 0) posX = 0;
+            if (posX > MAX_X) posX = MAX_X;
+            if (posY < 0) posY = 0;
+            if (posY > MAX_Y) posY = MAX_Y;
+
+            trainer.style.left = posX + "px";
+            trainer.style.top = posY + "px";
+        }
+
         btnleft.addEventListener("click", function(){
-            trainer.className = "left";
+            mover("left");
         });
         btnright.addEventListener("click", function(){
-            trainer.className = "right";
+            mover("right");
         });
         btnUp.addEventListener("click", function(){
-            trainer.className = "up";
+            mover("up");
         });
         btndown.addEventListener("click", function(){
-            trainer.className = "down";
+            mover("down");
         });
 
-    document.addEventListener('keydown', function(event){
+        document.addEventListener('keydown', function(event){
             if (event.key === 'ArrowLeft') {
-                trainer.className = 'left';
+                mover("left");
             } else if (event.key === 'ArrowUp') {
-                trainer.className = 'up';
+                mover("up");
             } else if (event.key === 'ArrowRight') {
-                trainer.className = 'right';
+                mover("right");
             } else if (event.key === 'ArrowDown') {
-                trainer.className = 'down';
+                mover("down");
             }
         });
     </script>
